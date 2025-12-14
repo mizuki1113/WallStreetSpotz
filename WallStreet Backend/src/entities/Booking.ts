@@ -64,7 +64,7 @@ export class Booking {
   period: string;
 
   // Status
-  @Column({ default: 'pending' })
+  @Column({ default: 'PENDING' })
   status: 'PENDING' | 'CONFIRMED' | 'CANCELLED';
 
   // ✅ FIX 1: Pending lock expiry (maps to DB column `locked_until`)

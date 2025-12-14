@@ -73,7 +73,7 @@ __decorate([
     __metadata("design:type", String)
 ], Booking.prototype, "period", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ default: 'pending' }),
+    (0, typeorm_1.Column)({ default: 'PENDING' }),
     __metadata("design:type", String)
 ], Booking.prototype, "status", void 0);
 __decorate([
