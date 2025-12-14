@@ -38,7 +38,7 @@ export interface Booking {
   duration: string;
   paymentMethod: string;
   totalAmount: number;
-  status: 'confirmed' | 'pending' | 'cancelled';
+  status: 'CONFIRMED' | 'PENDING' | 'CANCELLED';
   createdAt: string;
 }
 

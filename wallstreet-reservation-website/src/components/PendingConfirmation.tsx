@@ -19,12 +19,12 @@ export function PendingConfirmation({ bookingReference, email, onBackToHome }: P
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Animation */}
-        <div className="flex justify-center py-8">
+        <div className="flex items-center justify-center min-h-screen">
           <div className="relative">
             <div className="w-32 h-32 border-8 border-yellow-500/20 rounded-full"></div>
             <div className="absolute top-0 left-0 w-32 h-32 border-8 border-yellow-500 border-t-transparent rounded-full animate-spin"></div>
             <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-              <Mail className="w-12 h-12 text-yellow-400" />
+              <Mail className="w-12 h-12 text-yellow-400 " />
             </div>
           </div>
         </div>
@@ -74,7 +74,7 @@ export function PendingConfirmation({ bookingReference, email, onBackToHome }: P
         <div className="text-center pt-6">
           <Button
             onClick={onBackToHome}
-            className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 px-8"
+            className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 px-6"
           >
             Back to Home
           </Button>

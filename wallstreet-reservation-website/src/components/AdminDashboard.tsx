@@ -26,7 +26,7 @@ interface Booking {
   duration: string;
   paymentMethod: string;
   totalAmount: number;
-  status: 'confirmed' | 'pending' | 'cancelled';
+  status: 'CONFIRMED' | 'PENDING' | 'CANCELLED';
   createdAt: string;
   transactions?: Array<{
     id: string;
@@ -65,7 +65,7 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
 
   // Play notification sound when new pending booking arrives
   useEffect(() => {
-    const pendingCount = bookings.filter(b => b.status === 'pending').length;
+    const pendingCount = bookings.filter(b => b.status === 'PENDING').length;
     if (pendingCount > 0) {
       // You can add sound notification here
       console.log(`📢 ${pendingCount} pending booking(s) require attention`);
@@ -266,7 +266,7 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
                 </TableHeader>
                 <TableBody>
                   {bookings.map((booking) => (
-                    <TableRow key={booking.id} className={booking.status === 'pending' ? 'bg-yellow-900/10' : ''}>
+                    <TableRow key={booking.id} className={booking.status === 'PENDING' ? 'bg-yellow-900/10' : ''}>
                       <TableCell>
                         <div className="text-white">
                           <div className="font-medium">{booking.customerName}</div>
@@ -295,17 +295,17 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
                       <TableCell>
                         <Badge 
                           variant={
-                            booking.status === 'confirmed' ? 'default' :
-                            booking.status === 'pending' ? 'secondary' : 'destructive'
+                            booking.status === 'CONFIRMED' ? 'default' :
+                            booking.status === 'PENDING' ? 'secondary' : 'destructive'
                           }
-                          className={booking.status === 'pending' ? 'animate-pulse' : ''}
+                          className={booking.status === 'PENDING' ? 'animate-pulse' : ''}
                         >
                           {booking.status}
                         </Badge>
                       </TableCell>
                       <TableCell>
                         <div className="flex gap-2">
-                          {booking.status === 'pending' && booking.transactions?.[0]?.screenshotPath && (
+                          {booking.status === 'PENDING' && booking.transactions?.[0]?.screenshotPath && (
                             <>
                               <Button
                                 size="sm"
@@ -330,7 +330,7 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
                               </Button>
                             </>
                           )}
-                          {booking.status !== 'cancelled' && (
+                          {booking.status !== 'CANCELLED' && (
                             <Button
                               size="sm"
                               variant="destructive"

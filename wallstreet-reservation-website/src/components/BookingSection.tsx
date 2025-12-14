@@ -24,7 +24,7 @@ interface BookingForm {
 
 export function BookingSection() {
   const [currentStep, setCurrentStep] = useState<
-    'calendar' | 'form' | 'confirmation' | 'qr' | 'pending' | 'receipt'
+    'calendar' | 'form' | 'confirmation' | 'qr' | 'PENDING' | 'receipt'
   >('calendar');
   const [selectedDate, setSelectedDate] = useState<Date>();
   const [bookingForm, setBookingForm] = useState<BookingForm>({
@@ -139,7 +139,7 @@ export function BookingSection() {
   };
 
   const handlePaymentProofUploaded = () => {
-    setCurrentStep('pending');
+    setCurrentStep('PENDING');
   };
 
   const handleBackToHome = () => {
@@ -213,7 +213,7 @@ export function BookingSection() {
         {/* Booking Interface */}
         <div className="max-w-6xl mx-auto">
           {/* Only show booking steps when not in QR or Pending */}
-          {currentStep !== 'qr' && currentStep !== 'pending' && (
+          {currentStep !== 'qr' && currentStep !== 'PENDING' && (
             <>
 {currentStep === 'calendar' && (
   <div className="w-full flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-center">
@@ -263,7 +263,7 @@ export function BookingSection() {
                       ) : slotsError ? (
                         <div className="text-center py-12">
                           <p className="text-red-400">
-                            Failed to load slots. Please try again.
+                            This slot is currently pending confirmation. Please wait or choose another..
                           </p>
                         </div>
                       ) : (
@@ -541,7 +541,7 @@ export function BookingSection() {
           )}
 
           {/* Pending Confirmation Screen */}
-          {currentStep === 'pending' && (
+          {currentStep === 'PENDING' && (
             <PendingConfirmation
               bookingReference={bookingReference}
               email={bookingForm.email}
