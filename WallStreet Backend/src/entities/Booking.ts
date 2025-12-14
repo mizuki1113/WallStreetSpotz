@@ -65,7 +65,7 @@ export class Booking {
 
   // Status
   @Column({ default: 'pending' })
-  status: 'pending' | 'confirmed' | 'cancelled';
+  status: 'PENDING' | 'CONFIRMED' | 'CANCELLED';
 
   @Column({ type: 'text', nullable: true })
   notes?: string;

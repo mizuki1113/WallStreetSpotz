@@ -36,13 +36,17 @@ export async function createBooking(req: Request, res: Response, next: NextFunct
       return res.status(400).json({ error: 'Please select at least one time slot' });
     }
 
-    const booking = await bookingService.createBooking({
-      name,
-      email,
-      contact,
+    const booking = await bookingService.reserveSlots(
       date,
-      timeSlots: normalizedSlots,
-    });
+      normalizedSlots.map(s => s.time),
+      {
+        customerName: name,
+        email,
+        phone: contact,
+        slotDetails: normalizedSlots,
+      }
+    );
+
 
     res.status(201).json(booking);
   } catch (err) {

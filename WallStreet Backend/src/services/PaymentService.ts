@@ -27,13 +27,16 @@ export class PaymentService {
     const { amount, booking } = data;
 
     // Create booking with multiple slots
-    const createdBooking = await this.bookingService.createBooking({
-      name: booking.name,
-      email: booking.email,
-      contact: booking.contact,
-      date: booking.date,
-      timeSlots: booking.timeSlots,
-    });
+    const createdBooking = await this.bookingService.reserveSlots(
+      booking.date,
+      booking.timeSlots.map(ts => ts.time),
+      {
+        customerName: booking.name,
+        email: booking.email,
+        phone: booking.contact,
+        slotDetails: booking.timeSlots,
+      }
+    );
 
     // Create QR-based transaction
     const qr = await this.initiateQRCodePayment(createdBooking.id, amount);

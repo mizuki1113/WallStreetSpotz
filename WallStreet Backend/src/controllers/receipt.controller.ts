@@ -9,7 +9,7 @@ export async function generateReceipt(req: Request, res: Response, next: NextFun
     const { id } = req.params;
     const booking = await bookingService.getBookingById(id);
 
-    if (booking.status !== 'confirmed') {
+    if (booking.status !== 'CONFIRMED') {
       return res
         .status(400)
         .json({ error: 'Cannot generate receipt for unconfirmed booking' });
