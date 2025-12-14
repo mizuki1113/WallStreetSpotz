@@ -109,7 +109,7 @@ async function updateBookingStatus(req, res, next) {
     try {
         const { id } = req.params;
         const { status } = req.body;
-        if (!status || !['confirmed', 'cancelled'].includes(status)) {
+        if (!status || !['CONFIRMED', 'CANCELLED'].includes(status)) {
             return res.status(400).json({ error: 'Invalid status' });
         }
         const booking = await bookingService.updateBookingStatus(id, status);

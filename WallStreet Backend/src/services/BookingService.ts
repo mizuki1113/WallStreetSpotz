@@ -35,7 +35,7 @@ export class BookingService {
       .where('booking.bookingDate = :date', { date })
       // Now checking for CONFIRMED status OR PENDING status with an unexpired lock
       .andWhere(new Brackets(qb => {
-          qb.where("booking.status = 'confirmed'")
+          qb.where("booking.status = 'CONFIRMED'")
             .orWhere("booking.status = 'PENDING' AND booking.lockedUntil > NOW()"); 
       }))
       .getMany();
@@ -178,7 +178,7 @@ export class BookingService {
       // Note: We are skipping the manual conflict check here, 
       // relying on the atomic database UPDATE and the 23505 catch block below.
       
-      booking.status = 'confirmed';
+      booking.status = 'CONFIRMED';
       booking.lockedUntil = null; // Clear lock time
       
       return await this.bookingRepo.save(booking);

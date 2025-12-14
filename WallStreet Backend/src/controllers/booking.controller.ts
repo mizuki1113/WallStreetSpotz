@@ -122,7 +122,7 @@ export async function updateBookingStatus(req: Request, res: Response, next: Nex
     const { id } = req.params;
     const { status } = req.body;
 
-    if (!status || !['confirmed', 'cancelled'].includes(status)) {
+    if (!status || !['CONFIRMED', 'CANCELLED'].includes(status)) {
       return res.status(400).json({ error: 'Invalid status' });
     }
 
