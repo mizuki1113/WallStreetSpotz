@@ -30,7 +30,7 @@ export class Booking {
   @Column({ type: 'date', name: 'booking_date' })
   bookingDate: string | Date;
 
-  // 🔹 NEW: multi-slot support
+  // 🔹 Multi-slot support
   @Column('text', { name: 'time_slots', array: true, nullable: true })
   timeSlots: string[];
 
@@ -50,7 +50,7 @@ export class Booking {
   })
   totalRate: number;
 
-  // 🔸 Legacy single-slot fields (kept for backward compatibility)
+  // 🔸 Legacy single-slot fields
   @Column({ name: 'time_slot', nullable: true })
   timeSlot: string;
 
@@ -66,6 +66,14 @@ export class Booking {
   // Status
   @Column({ default: 'pending' })
   status: 'PENDING' | 'CONFIRMED' | 'CANCELLED';
+
+  // ✅ FIX 1: Pending lock expiry (maps to DB column `locked_until`)
+  @Column({
+    name: 'locked_until',
+    type: 'timestamptz',
+    nullable: true,
+  })
+  lockedUntil?: Date;
 
   @Column({ type: 'text', nullable: true })
   notes?: string;
