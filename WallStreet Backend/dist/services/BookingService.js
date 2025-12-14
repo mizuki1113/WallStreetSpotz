@@ -23,7 +23,7 @@ class BookingService {
             // Now checking for CONFIRMED status OR PENDING status with an unexpired lock
             .andWhere(new typeorm_1.Brackets(qb => {
             qb.where("booking.status = 'confirmed'")
-                .orWhere("booking.status = 'pending' AND booking.lockedUntil > NOW()");
+                .orWhere("booking.status = 'PENDING' AND booking.lockedUntil > NOW()");
         }))
             .getMany();
         const bookedTimeSlots = new Set();
@@ -93,7 +93,7 @@ class BookingService {
             timeSlots: requestedTimes,
             slotDetails: customerInfo.slotDetails ?? null,
             totalRate: totalRate || customerInfo.totalRate || 0,
-            status: 'pending',
+            status: 'PENDING',
             emailSent: false,
             lockedUntil: lockedUntil, // Using the camelCase property for TypeORM consistency
             createdAt: new Date(),
