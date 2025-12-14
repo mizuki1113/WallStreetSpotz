@@ -150,7 +150,7 @@ export function useUpdateBookingStatus() {
   const queryClient = useQueryClient();
   
   return useMutation({
-    mutationFn: async ({ id, status }: { id: string; status: 'confirmed' | 'cancelled' }) => {
+    mutationFn: async ({ id, status }: { id: string; status: 'CONFIRMED' | 'CANCELLED' }) => {
       const { data } = await apiClient.patch(`/bookings/${id}/status`, { status });
       return data;
     },

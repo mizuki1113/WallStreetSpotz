@@ -19,12 +19,12 @@ export function PendingConfirmation({ bookingReference, email, onBackToHome }: P
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Animation */}
-        <div className="flex items-center justify-center min-h-screen">
+        <div className="flex justify-center py-8">
           <div className="relative">
             <div className="w-32 h-32 border-8 border-yellow-500/20 rounded-full"></div>
             <div className="absolute top-0 left-0 w-32 h-32 border-8 border-yellow-500 border-t-transparent rounded-full animate-spin"></div>
-            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-              <Mail className="w-12 h-12 text-yellow-400 " />
+            <div className="absolute top-1/2 left-1/2 transform -translate-x-[48%] -translate-y-1/2">
+              <Mail className="w-12 h-12 text-yellow-400" />
             </div>
           </div>
         </div>
@@ -62,7 +62,7 @@ export function PendingConfirmation({ bookingReference, email, onBackToHome }: P
         {/* Important Notice */}
         <div className="bg-yellow-900/20 border border-yellow-500/30 rounded-lg p-4">
           <p className="text-yellow-300 text-sm text-center">
-            <strong>Important:</strong> Please do not close this page until you receive the confirmation email. 
+            <strong>Important:</strong> Please do not close this page until you receive the confirmation email.
             If you don't receive an email within 1 hour, contact us at{' '}
             <a href="mailto:wallstreet.sportz@gmail.com" className="underline">
               wallstreet.sportz@gmail.com

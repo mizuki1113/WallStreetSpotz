@@ -263,7 +263,7 @@ export function BookingSection() {
                       ) : slotsError ? (
                         <div className="text-center py-12">
                           <p className="text-red-400">
-                            This slot is currently pending confirmation. Please wait or choose another..
+                            Failed to load.
                           </p>
                         </div>
                       ) : (

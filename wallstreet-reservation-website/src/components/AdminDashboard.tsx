@@ -80,7 +80,7 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
     onLogout();
   };
 
-  const updateBookingStatus = (id: string, newStatus: 'confirmed' | 'cancelled') => {
+  const updateBookingStatus = (id: string, newStatus: 'CONFIRMED' | 'CANCELLED') => {
     updateStatus.mutate({ id, status: newStatus });
   };
 
@@ -334,7 +334,7 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
                             <Button
                               size="sm"
                               variant="destructive"
-                              onClick={() => updateBookingStatus(booking.id, 'cancelled')}
+                              onClick={() => updateBookingStatus(booking.id, 'CANCELLED')}
                               title="Cancel Booking"
                             >
                               <XCircle className="w-4 h-4" />
@@ -405,7 +405,7 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
                       <Download className="w-4 h-4 mr-2" />
                       Download Receipt
                     </Button>
-                    {selectedBooking.status === 'confirmed' && (
+                    {selectedBooking.status === 'CONFIRMED' && (
                       <Button
                         onClick={() => {
                           handleDeleteReceipt(selectedBooking.transactions![0].id);
